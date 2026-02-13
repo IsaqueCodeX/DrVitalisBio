@@ -1,0 +1,127 @@
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 40 33% 98%;
+    --foreground: 0 0% 20%;
+
+    --card: 40 33% 98%;
+    --card-foreground: 0 0% 20%;
+
+    --popover: 40 33% 98%;
+    --popover-foreground: 0 0% 20%;
+
+    --primary: 43 76% 52%;
+    --primary-foreground: 0 0% 100%;
+
+    --secondary: 340 60% 90%;
+    --secondary-foreground: 0 0% 20%;
+
+    --muted: 40 20% 94%;
+    --muted-foreground: 0 0% 45%;
+
+    --accent: 340 60% 90%;
+    --accent-foreground: 0 0% 20%;
+
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 210 40% 98%;
+
+    --border: 40 20% 90%;
+    --input: 40 20% 90%;
+    --ring: 43 76% 52%;
+
+    --radius: 0.75rem;
+
+    --gold: 43 76% 52%;
+    --gold-foreground: 0 0% 100%;
+    --rose: 340 60% 90%;
+  }
+
+  .dark {
+    --background: 0 0% 7%;
+    --foreground: 40 33% 98%;
+    --card: 0 0% 10%;
+    --card-foreground: 40 33% 98%;
+    --popover: 0 0% 10%;
+    --popover-foreground: 40 33% 98%;
+    --primary: 43 76% 52%;
+    --primary-foreground: 0 0% 100%;
+    --secondary: 340 30% 20%;
+    --secondary-foreground: 40 33% 98%;
+    --muted: 0 0% 15%;
+    --muted-foreground: 40 10% 65%;
+    --accent: 340 30% 20%;
+    --accent-foreground: 40 33% 98%;
+    --destructive: 0 62.8% 30.6%;
+    --destructive-foreground: 210 40% 98%;
+    --border: 0 0% 18%;
+    --input: 0 0% 18%;
+    --ring: 43 76% 52%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+    font-family: system-ui, -apple-system, sans-serif;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: 'Playfair Display', serif;
+  }
+}
+
+@layer utilities {
+  .font-serif-display {
+    font-family: 'Playfair Display', serif;
+  }
+
+  .gold-gradient {
+    background: linear-gradient(135deg, hsl(43 76% 52%), hsl(43 60% 42%));
+  }
+}
+
+/* Shine sweep effect for buttons */
+.btn-shine::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 60%;
+  height: 100%;
+  background: linear-gradient(
+    120deg,
+    transparent,
+    hsla(0, 0%, 100%, 0.35),
+    transparent
+  );
+  animation: shine-sweep 3s ease-in-out infinite;
+}
+
+@keyframes shine-sweep {
+  0% { left: -100%; }
+  50% { left: 120%; }
+  100% { left: 120%; }
+}
+
+/* Pulsing glow for gold elements */
+@keyframes gold-pulse {
+  0%, 100% {
+    box-shadow: 0 0 8px hsla(43, 76%, 52%, 0.3), 0 4px 15px hsla(43, 76%, 52%, 0.15);
+  }
+  50% {
+    box-shadow: 0 0 20px hsla(43, 76%, 52%, 0.5), 0 4px 25px hsla(43, 76%, 52%, 0.3);
+  }
+}
+
+.btn-shine {
+  animation: gold-pulse 2.5s ease-in-out infinite;
+}
