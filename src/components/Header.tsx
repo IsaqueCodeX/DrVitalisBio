@@ -1,6 +1,6 @@
 import { Instagram, Music, MapPin } from "lucide-react";
 import { useScrollReveal } from "@/hooks/useScrollReveal";
-import profileImage from "@/assets/profile.png";
+import profileImage from "@/assets/profile.webp";
 
 const Header = () => {
   const { ref, isVisible } = useScrollReveal();

@@ -3,7 +3,7 @@ import BeforeAfterSlider from "@/components/BeforeAfterSlider";
 import TreatmentsGrid from "@/components/TreatmentsGrid";
 import ClinicInfo from "@/components/ClinicInfo";
 import FloatingCTA from "@/components/FloatingCTA";
-import glamourVideo from "@/assets/glamourbackground.mp4";
+import glamourVideo from "@/assets/glamourbackgroundremaster.mp4";
 
 const Index = () => {
   return (
